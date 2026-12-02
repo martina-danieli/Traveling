@@ -30,14 +30,19 @@ export default function FriendProfileScreen() {
       <Stack.Screen
         options={{
           title: profile.name,
-          // Opened directly from a link (no history)? Offer a way back to the Feed.
-          headerLeft: router.canGoBack()
-            ? undefined
-            : () => (
-                <Pressable onPress={() => router.replace('/')} accessibilityLabel="Back to Feed" hitSlop={8} style={{ paddingHorizontal: 8 }}>
-                  <Ionicons name="chevron-back" size={24} color={c.primary} />
-                </Pressable>
-              ),
+          // Always show a back arrow; if the page was opened directly from a
+          // link (no history), it goes to the Feed instead.
+          headerLeft: () => (
+            <Pressable
+              onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+              accessibilityRole="button"
+              accessibilityLabel="Back"
+              hitSlop={8}
+              style={{ paddingHorizontal: 8 }}
+            >
+              <Ionicons name="chevron-back" size={24} color={c.primary} />
+            </Pressable>
+          ),
         }}
       />
       <ProfileHeader
