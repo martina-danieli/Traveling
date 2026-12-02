@@ -108,11 +108,17 @@ export function TripRow({ trip, badge, onPress, showPerson = true }: { trip: Tri
       {showPerson && person && !isMine ? <Avatar profile={person} size={34} /> : null}
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <Text style={{ color: c.text, fontWeight: '700', fontSize: 15 }} numberOfLines={1}>
-          {showPerson && person && !isMine ? <NameLink profile={person} /> : null}
-          {showPerson && person && !isMine ? <Text style={{ color: c.muted, fontWeight: '400' }}> · </Text> : null}
           {flagForCountry(trip.country)} {placeLabel(trip)}
         </Text>
-        <Text style={{ color: c.muted, fontSize: 13 }}>{formatRange(trip.startDate, trip.endDate)}</Text>
+        <Text style={{ color: c.muted, fontSize: 13 }} numberOfLines={1}>
+          {showPerson && person && !isMine ? (
+            <>
+              <NameLink profile={person} style={{ color: c.muted, fontWeight: '600' }} />
+              {' · '}
+            </>
+          ) : null}
+          {formatRange(trip.startDate, trip.endDate)}
+        </Text>
       </View>
       <View style={{ alignItems: 'flex-end', gap: 4 }}>
         <CertaintyTag certainty={trip.certainty} short />

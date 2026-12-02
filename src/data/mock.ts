@@ -82,6 +82,17 @@ export function buildMockData(): AppData {
       { tripId: 't1', userId: 'james' },
       { tripId: 't1', userId: 'mia' },
     ],
-    friendships: ['mia', 'james', 'aisha', 'tom', 'sara'].map((f) => ({ userId: ME, friendId: f })),
+    friendships: [
+      ...['mia', 'james', 'aisha', 'tom', 'sara'].map((f) => ({ userId: ME, friendId: f })),
+      // Friends' own connections (so their profiles show realistic friend counts).
+      ...([
+        ['mia', ME], ['mia', 'james'], ['mia', 'sara'], ['mia', 'leo'],
+        ['james', ME], ['james', 'mia'], ['james', 'tom'],
+        ['aisha', ME], ['aisha', 'sara'], ['aisha', 'nina'],
+        ['tom', ME], ['tom', 'james'], ['tom', 'leo'],
+        ['sara', ME], ['sara', 'mia'], ['sara', 'aisha'], ['sara', 'nina'],
+        ['leo', 'mia'], ['leo', 'tom'], ['nina', 'aisha'], ['nina', 'sara'],
+      ] as const).map(([userId, friendId]) => ({ userId, friendId })),
+    ],
   };
 }

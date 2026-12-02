@@ -1,6 +1,7 @@
 // Friend profile: same layout as your own, plus Follow toggle and travel calendar.
 import React from 'react';
-import { Stack, useLocalSearchParams, router } from 'expo-router';
+import { Pressable } from 'react-native';
+import { Redirect, Stack, useLocalSearchParams, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useStore } from '@/data/store';
 import { useTheme } from '@/theme';
@@ -21,15 +22,24 @@ export default function FriendProfileScreen() {
       </Screen>
     );
   }
-  if (profile.id === s.me.id) {
-    router.replace('/profile');
-    return null;
-  }
+  if (profile.id === s.me.id) return <Redirect href="/profile" />;
 
   const following = s.isFollowing(profile.id);
   return (
     <Screen>
-      <Stack.Screen options={{ title: profile.name }} />
+      <Stack.Screen
+        options={{
+          title: profile.name,
+          // Opened directly from a link (no history)? Offer a way back to the Feed.
+          headerLeft: router.canGoBack()
+            ? undefined
+            : () => (
+                <Pressable onPress={() => router.replace('/')} accessibilityLabel="Back to Feed" hitSlop={8} style={{ paddingHorizontal: 8 }}>
+                  <Ionicons name="chevron-back" size={24} color={c.primary} />
+                </Pressable>
+              ),
+        }}
+      />
       <ProfileHeader
         profile={profile}
         action={
