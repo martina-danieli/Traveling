@@ -36,6 +36,8 @@ interface Store {
   toggleFollow: (id: string) => void;
   updateMe: (patch: Partial<Pick<Profile, 'name' | 'location' | 'role' | 'visited'>>) => void;
   resetDemo: () => void;
+  showDemoNote: boolean;
+  dismissDemoNote: () => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -134,6 +136,8 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
           ),
         })),
       resetDemo: () => update(() => buildMockData()),
+      showDemoNote: ready && !data.demoNoteDismissed,
+      dismissDemoNote: () => update((d) => ({ ...d, demoNoteDismissed: true })),
     };
   }, [data, ready, update]);
 

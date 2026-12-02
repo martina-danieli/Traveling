@@ -44,4 +44,6 @@ export interface AppData {
   trips: Trip[];
   reactions: Reaction[];
   friendships: Friendship[];
+  /** UI flag: has the "this is a demo" note been dismissed? */
+  demoNoteDismissed?: boolean;
 }

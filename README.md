@@ -6,6 +6,8 @@ Share **tentative** travel plans with friends — "maybe Japan in July" — and 
 
 This is the web preview of the Wandr app. It's built with React Native + Expo, so the same code will become the iPhone app later. For now it runs on sample data (5 friends) and saves everything in your browser.
 
+**To do next (needs you):** see [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) — turning on the website, creating the Supabase project, and a few product decisions.
+
 ## What's in it
 
 | Tab | What it does |
@@ -40,4 +42,5 @@ Every push to GitHub runs `.github/workflows/deploy.yml`, which checks the code,
 - `src/lib/calendar.ts` — the calendar rules (fill, count, rings, overlapping, by destination)
 - `src/data/` — sample data, the list of places, and the data store
 - `tests/` — checks for the calendar rules (`npm test`)
+- `supabase/schema.sql` — database tables and security rules, ready for when Supabase is set up
 - `CLAUDE.md` — product spec and design rules

@@ -1,6 +1,6 @@
 // Feed: friends' FUTURE trip plans only, newest posts first.
 import React, { useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '@/theme';
@@ -23,6 +23,17 @@ export default function FeedScreen() {
     <View style={{ flex: 1 }}>
       <Screen title="Wandr" subtitle="Where your friends might be heading">
         <View style={{ gap: 12 }}>
+          {s.showDemoNote ? (
+            <View style={[styles.demo, { backgroundColor: c.primarySoft, borderColor: c.primaryBorder }]}>
+              <Text style={{ fontSize: 18 }}>👋</Text>
+              <Text style={{ color: c.primary, flex: 1, fontSize: 13, lineHeight: 18 }}>
+                This is a preview with sample friends. Try reacting, sharing a trip, or tapping a friend’s name. Everything stays on this device.
+              </Text>
+              <Pressable onPress={s.dismissDemoNote} accessibilityRole="button" accessibilityLabel="Dismiss" hitSlop={8}>
+                <Ionicons name="close" size={18} color={c.primary} />
+              </Pressable>
+            </View>
+          ) : null}
           {trips.length ? (
             trips.map((t) => <TripCard key={t.id} trip={t} />)
           ) : (
@@ -53,6 +64,7 @@ export default function FeedScreen() {
 }
 
 const styles = StyleSheet.create({
+  demo: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 16, padding: 12 },
   fabLane: { position: 'absolute', bottom: 24, left: 0, right: 0, alignItems: 'center' },
   fabColumn: { width: '100%', maxWidth: MAX_WIDTH, alignItems: 'flex-end', paddingRight: 20 },
   fab: { width: 58, height: 58, borderRadius: 29,
